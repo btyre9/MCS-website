@@ -60,6 +60,43 @@
     </div>
   </section>
 
+  <!-- Video Section -->
+  <section id="video" class="video-section">
+    <div class="container">
+      <h2 class="section-title">Learn More About Our Services</h2>
+      <p class="muted" style="margin-bottom: 24px;">Watch this short video to understand how we can help your business grow.</p>
+      <div class="video-wrapper">
+        <div class="video-preview" id="videoPreview">
+          <video id="previewVideo" controls>
+            <source src="your-video.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <button class="expand-btn" id="expandBtn" aria-label="Open video in full screen">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video Modal -->
+  <div id="videoModal" class="video-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <button class="modal-close" id="closeModal" aria-label="Close video modal">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <video id="modalVideo" controls>
+        <source src="your-video.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </div>
+
   <!-- Services -->
   <section id="services" class="services-band">
     <div class="container">
@@ -137,7 +174,55 @@
   </footer>
 
   <script>
+    // Set copyright year
     document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Video modal functionality
+    const expandBtn = document.getElementById('expandBtn');
+    const videoModal = document.getElementById('videoModal');
+    const closeModal = document.getElementById('closeModal');
+    const previewVideo = document.getElementById('previewVideo');
+    const modalVideo = document.getElementById('modalVideo');
+
+    // Open modal
+    expandBtn.addEventListener('click', () => {
+      videoModal.classList.add('active');
+      // Pause preview video and sync time to modal video
+      const currentTime = previewVideo.currentTime;
+      previewVideo.pause();
+      modalVideo.currentTime = currentTime;
+      modalVideo.play();
+      // Prevent body scroll
+      document.body.style.overflow = 'hidden';
+    });
+
+    // Close modal function
+    function closeVideoModal() {
+      videoModal.classList.remove('active');
+      // Pause modal video and sync time back to preview
+      const currentTime = modalVideo.currentTime;
+      modalVideo.pause();
+      previewVideo.currentTime = currentTime;
+      // Restore body scroll
+      document.body.style.overflow = '';
+    }
+
+    // Close on button click
+    closeModal.addEventListener('click', closeVideoModal);
+
+    // Close on background click
+    videoModal.addEventListener('click', (e) => {
+      if (e.target === videoModal) {
+        closeVideoModal();
+      }
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && videoModal.classList.contains('active')) {
+        closeVideoModal();
+      }
+    });
   </script>
 </body>
 </html>

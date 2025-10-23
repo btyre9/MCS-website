@@ -105,6 +105,93 @@ section{ padding:72px 0 }
 /* About */
 .about{ background:linear-gradient(180deg, #f7fbff, #fff) }
 
+/* Video Section */
+.video-section{ background:#fff }
+.video-wrapper{
+  max-width:860px; margin:0 auto;
+  position:relative;
+}
+.video-preview{
+  position:relative;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 20px 50px rgba(14,32,80,.15), 0 4px 16px rgba(14,32,80,.1);
+  background:#000;
+}
+.video-preview video{
+  width:100%; height:auto; display:block;
+}
+.expand-btn{
+  position:absolute; bottom:16px; right:16px;
+  background:rgba(13,71,161,.95);
+  backdrop-filter:blur(8px);
+  border:none; border-radius:12px;
+  width:48px; height:48px;
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer;
+  color:white;
+  transition:all 0.2s ease;
+  box-shadow:0 4px 12px rgba(0,0,0,.25);
+}
+.expand-btn:hover{
+  background:rgba(21,101,192,.98);
+  transform:scale(1.05);
+}
+.expand-btn:active{
+  transform:scale(0.98);
+}
+
+/* Video Modal */
+.video-modal{
+  display:none;
+  position:fixed; inset:0; z-index:9999;
+  background:rgba(11,27,58,.94);
+  backdrop-filter:blur(8px);
+  align-items:center; justify-content:center;
+  padding:20px;
+  animation:fadeIn 0.2s ease;
+}
+.video-modal.active{
+  display:flex;
+}
+@keyframes fadeIn{
+  from{ opacity:0 }
+  to{ opacity:1 }
+}
+.modal-content{
+  position:relative;
+  max-width:1200px; width:100%;
+  animation:slideUp 0.3s ease;
+}
+@keyframes slideUp{
+  from{ opacity:0; transform:translateY(20px) }
+  to{ opacity:1; transform:translateY(0) }
+}
+.modal-content video{
+  width:100%; height:auto;
+  border-radius:16px;
+  box-shadow:0 25px 60px rgba(0,0,0,.5);
+}
+.modal-close{
+  position:absolute; top:-48px; right:0;
+  background:rgba(255,255,255,.15);
+  backdrop-filter:blur(8px);
+  border:2px solid rgba(255,255,255,.3);
+  border-radius:50%;
+  width:40px; height:40px;
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer;
+  color:white;
+  transition:all 0.2s ease;
+}
+.modal-close:hover{
+  background:rgba(255,255,255,.25);
+  transform:rotate(90deg);
+}
+.modal-close:active{
+  transform:rotate(90deg) scale(0.95);
+}
+
 /* Footer */
 footer{ background:#0f2452; color:white }
 footer .wrap{ display:flex; flex-direction:column; gap:12px; padding:28px 0 }

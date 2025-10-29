@@ -61,7 +61,7 @@ nav a:hover{ background:rgba(255,255,255,.12) }
   /* gradient overlay + photo */
   background-image:
     linear-gradient(rgba(13,71,161,.92), rgba(21,101,192,.88)),
-    url('hero.jpg');            /* <- put your image path here */
+    url('img/commercial-buildings.png');
   background-size: cover, cover;
   background-position: center, center;
   background-repeat: no-repeat, no-repeat;
@@ -117,7 +117,12 @@ footer .wrap{ display:flex; flex-direction:column; gap:12px; padding:28px 0 }
    <div class="contact-actions"> ... </div>
 */
 .contact-card{ display:flex; flex-direction:column; gap:10px }
-.contact-actions{ display:flex; flex-wrap:wrap; gap:12px; align-items:center }
+.contact-actions{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:12px }
+.callout{
+  background:linear-gradient(180deg, #ecf3ff, #f7fbff);
+  border:1px solid #d9e8ff; border-radius:16px; padding:18px; color:#0b1b3a;
+  margin-top:20px;
+}
 ```
 
 If you’d like, I can also update the HTML to remove the remaining inline styles and use the `.contact-card` and `.contact-actions` classes.

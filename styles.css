@@ -103,7 +103,15 @@ section{ padding:72px 0 }
 }
 
 /* About */
-.about{ background:linear-gradient(180deg, #f7fbff, #fff) }
+.about {
+  background: var(--primary-700);
+  color: white;
+}
+
+.about .section-title,
+.about .muted {
+  color: white;
+}
 
 /* Footer */
 footer{ background:#0f2452; color:white }

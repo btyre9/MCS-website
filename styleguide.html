@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>MCS Design System & Components</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      padding: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    h1 { margin-bottom: 40px; border-bottom: 1px solid #ccc; padding-bottom: 20px; }
+    section { margin-bottom: 60px; }
+    h2 { margin-bottom: 20px; color: #0b1b3a; }
+    .example-group {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .label {
+      font-weight: 600;
+      color: #666;
+      margin-bottom: 8px;
+    }
+    /* Mini-view for slide frame to fit on screen */
+    .slide-preview {
+      transform: scale(0.25);
+      transform-origin: top left;
+      width: 1920px;
+      height: 1080px;
+      border: 4px solid #333;
+    }
+    .slide-preview-container {
+      width: 100%;
+      height: 300px; /* 1080 * 0.25 ~ 270 */
+      overflow: hidden;
+      background: #eee;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Design System & Components</h1>
+
+  <!-- Quiz Option Component -->
+  <section>
+    <h2>Quiz Option Component</h2>
+    <p>Usage: <code>.quiz-option</code> with optional modifiers <code>.selected</code>, <code>.correct</code>, <code>.incorrect</code>.</p>
+
+    <div class="example-group">
+      <div class="label">Default</div>
+      <div class="quiz-option">
+        <div class="quiz-badge">A</div>
+        <div class="quiz-text">This is a default option</div>
+      </div>
+    </div>
+
+    <div class="example-group">
+      <div class="label">Hover (Simulated via inline style)</div>
+      <div class="quiz-option" style="border-color: rgb(107, 109, 112);">
+        <div class="quiz-badge">B</div>
+        <div class="quiz-text">Hover state has darker border</div>
+      </div>
+    </div>
+
+    <div class="example-group">
+      <div class="label">Selected</div>
+      <div class="quiz-option selected">
+        <div class="quiz-badge">C</div>
+        <div class="quiz-text">Selected option (Blue)</div>
+      </div>
+    </div>
+
+    <div class="example-group">
+      <div class="label">Correct</div>
+      <div class="quiz-option correct">
+        <div class="quiz-badge">D</div>
+        <div class="quiz-text">Correct answer (Green)</div>
+      </div>
+    </div>
+
+    <div class="example-group">
+      <div class="label">Incorrect</div>
+      <div class="quiz-option incorrect">
+        <div class="quiz-badge">E</div>
+        <div class="quiz-text">Incorrect answer (Red)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide Frame Template -->
+  <section>
+    <h2>Slide Frame Template</h2>
+    <p>Usage: <code>.slide-frame</code> creates a 1920x1080 container. <code>.slide-grid</code> adds the 12-column grid overlay.</p>
+
+    <div class="slide-preview-container">
+      <div class="slide-preview">
+        <div class="slide-frame">
+          <div class="slide-grid debug">
+            <div class="grid-col"></div><div class="grid-col"></div><div class="grid-col"></div>
+            <div class="grid-col"></div><div class="grid-col"></div><div class="grid-col"></div>
+            <div class="grid-col"></div><div class="grid-col"></div><div class="grid-col"></div>
+            <div class="grid-col"></div><div class="grid-col"></div><div class="grid-col"></div>
+          </div>
+          <div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); font-size:60px; color:#333;">
+            1920x1080 Template
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

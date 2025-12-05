@@ -1,6 +1,3 @@
-Here’s a standalone `styles.css` for the landing page:
-
-```css
 /* Import font (optional if you already link it in HTML) */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
 
@@ -118,6 +115,108 @@ footer .wrap{ display:flex; flex-direction:column; gap:12px; padding:28px 0 }
 */
 .contact-card{ display:flex; flex-direction:column; gap:10px }
 .contact-actions{ display:flex; flex-wrap:wrap; gap:12px; align-items:center }
-```
 
-If you’d like, I can also update the HTML to remove the remaining inline styles and use the `.contact-card` and `.contact-actions` classes.
+/* Quiz Option Component */
+.quiz-option {
+  width: 100%;
+  max-width: 600px;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  padding: 16px 24px;
+  gap: 16px;
+  border-radius: 8px;
+  border: 2px solid rgb(216, 216, 219);
+  background-color: rgb(238, 239, 242);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: Arial, sans-serif;
+}
+
+.quiz-option .quiz-badge {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 4px;
+  background-color: rgb(216, 216, 219);
+  color: rgb(1, 2, 5);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.quiz-option .quiz-text {
+  font-size: 16px;
+  font-weight: normal;
+  color: rgb(1, 2, 5);
+  flex-grow: 1;
+}
+
+/* Hover State */
+.quiz-option:hover {
+  border-color: rgb(107, 109, 112);
+}
+
+/* Selected State */
+.quiz-option.selected {
+  border-color: rgb(26, 68, 234);
+  background-color: rgb(211, 225, 255);
+}
+
+.quiz-option.selected .quiz-badge {
+  background-color: rgb(26, 68, 234);
+  color: white;
+}
+
+/* Correct State */
+.quiz-option.correct {
+  border-color: rgb(25, 126, 16);
+  background-color: rgb(228, 255, 236);
+}
+
+.quiz-option.correct .quiz-badge {
+  background-color: rgb(25, 126, 16);
+  color: white;
+}
+
+/* Incorrect State */
+.quiz-option.incorrect {
+  border-color: rgb(204, 25, 34);
+  background-color: rgb(255, 226, 228);
+}
+
+.quiz-option.incorrect .quiz-badge {
+  background-color: rgb(204, 25, 34);
+  color: white;
+}
+
+/* Slide Frame Template */
+.slide-frame {
+  width: 1920px;
+  height: 1080px;
+  background-color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Optional shadow for visibility on light bg */
+}
+
+/* 12-Column Grid Layout */
+.slide-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 32px;
+  padding: 0 80px; /* Offset */
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Allow clicking through the grid overlay */
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* Helper to visualize the grid columns */
+.slide-grid.debug .grid-col {
+  background-color: rgba(255, 0, 0, 0.1);
+  height: 100%;
+}
